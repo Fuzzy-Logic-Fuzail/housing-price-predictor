@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Insurance Predictor</title></head>
+<body>
+  <h2>Will this person buy insurance?</h2>
+  Age: <input type="number" id="age"><br><br>
+  <button id="btn">Predict</button>
+  <p id="result"></p>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", async () => {
+      const age = parseFloat(document.getElementById("age").value);
+
+      const res = await fetch("http://127.0.0.1:8000/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ age: age })
+      });
+
+      const data = await res.json();
+      const likely = data.prediction >= 0.5 ? "likely to buy" : "unlikely to buy";
+      document.getElementById("result").innerText =
+        "Score: " + data.prediction.toFixed(2) + " (" + likely + ")";
+    });
+  </script>
+</body>
+</html>
